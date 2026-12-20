@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Service {
+  id           String       @id @default(cuid())
+  name         String       @unique
+  description  String
+  owner        String
+  team         String
+  status       String       @default("active") // active | deprecated | sunset
+  sunsetDate   DateTime?
+  replacement  String?
+  migrationDoc String?
+  tier         String       @default("internal") // critical | internal | experimental
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  dependsOn    Dependency[] @relation("dependsOn")
+  dependedBy   Dependency[] @relation("dependedBy")
+}
+
+model Dependency {
+  id          String  @id @default(cuid())
+  fromId      String
+  toId        String
+  note        String?
+  from        Service @relation("dependsOn", fields: [fromId], references: [id], onDelete: Cascade)
+  to          Service @relation("dependedBy", fields: [toId], references: [id], onDelete: Cascade)
+
+  @@unique([fromId, toId])
+}
