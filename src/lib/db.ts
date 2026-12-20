@@ -1,25 +1,32 @@
 ﻿import { PrismaClient } from '@prisma/client';
 import fs from 'fs';
 import path from 'path';
+import { seedDbBase64 } from './seed-db';
 
-function ensureDb() {
+function resolveDbUrl() {
   if (process.env.VERCEL) {
     const tmp = '/tmp/sunset.db';
     if (!fs.existsSync(tmp)) {
-      const seed = path.join(process.cwd(), 'prisma', 'seed.db');
-      if (fs.existsSync(seed)) {
+      const candidates = [
+        path.join(process.cwd(), 'prisma', 'seed.db'),
+        path.join(process.cwd(), 'seed.db'),
+      ];
+      const seed = candidates.find((p) => fs.existsSync(p));
+      if (seed) {
         fs.copyFileSync(seed, tmp);
+      } else {
+        // Fallback: write the bundled seed DB (reliable on serverless).
+        fs.writeFileSync(tmp, Buffer.from(seedDbBase64, 'base64'));
       }
     }
-    if (!process.env.DATABASE_URL) {
-      process.env.DATABASE_URL = `file:${tmp}`;
-    }
+    return `file:${tmp}`;
   }
+  return process.env.DATABASE_URL || 'file:./dev.db';
 }
-ensureDb();
 
+const url = resolveDbUrl();
 const globalForPrisma = globalThis as unknown as { prisma: PrismaClient | undefined };
-export const prisma = globalForPrisma.prisma ?? new PrismaClient();
+export const prisma = globalForPrisma.prisma ?? new PrismaClient({ datasources: { db: { url } } });
 if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma;
 
 export type Status = 'active' | 'deprecated' | 'sunset';
