@@ -1,3 +1,6 @@
+﻿@import "../components/reactbits/ShinyText.css";
+@import "../components/reactbits/SpotlightCard.css";
+@import "../components/reactbits/StarBorder.css";
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=Instrument+Serif:ital@0;1&display=swap');
 
 :root {
@@ -370,3 +373,16 @@ tr:hover td { background: #faf9f6; }
 .hero-aurora{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.9;}
 .hero{position:relative;overflow:hidden;}
 .hero-copy,.hero-panel{position:relative;z-index:1;}
+
+
+
+/* === React Bits layout polish === */
+.stat-card-spot { border-radius: var(--radius); }
+.stat-card-spot .spotlight-card, .stat-card-spot > div { height: 100%; }
+.form-spot, .step-spot, .feature-spot, .pstat-spot { border-radius: var(--radius); }
+.hero-blur { display: block; }
+.hero-blur .blur-text-line { display: inline-block; }
+.star-border { display: inline-block; }
+.hero-actions .star-border, .closing .star-border { box-shadow: none; }
+.preview-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.pstat-spot .pstat { margin: 0; }

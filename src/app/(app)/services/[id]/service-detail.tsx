@@ -1,4 +1,9 @@
-"use client";
+﻿"use client";
+import BlurText from "@/components/reactbits/BlurText";
+import ShinyText from "@/components/reactbits/ShinyText";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
+import AnimatedContent from "@/components/reactbits/AnimatedContent";
+import ClickSpark from "@/components/reactbits/ClickSpark";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -89,8 +94,8 @@ export default function ServiceDetail({ service, allServices }: { service: Servi
       <div className="page-head">
         <div>
           <div className="page-kicker"><Link href="/services" style={{ color: 'inherit' }}>Catalog</Link> / Service</div>
-          <h1 className="page-title">{service.name}</h1>
-          <p className="page-sub">{service.team}{service.owner ? ` · owned by ${service.owner}` : " · no owner assigned"}</p>
+          <h1 className="page-title"><BlurText text={service.name} delay={55} animateBy="words" direction="top" /></h1>
+          <p className="page-sub">{service.team}{service.owner ? ` Â· owned by ${service.owner}` : " Â· no owner assigned"}</p>
         </div>
         <div style={{ display: 'flex', gap: 10 }}>
           <button className="btn btn-secondary" onClick={() => setEditing(v => !v)}>{editing ? "Cancel edit" : "Edit"}</button>
@@ -117,7 +122,7 @@ export default function ServiceDetail({ service, allServices }: { service: Servi
                   </span>
                 )}
               </div>
-              <h2 className="detail-name">{service.name}</h2>
+              <h2 className="detail-name"><BlurText text={service.name} delay={55} animateBy="words" direction="top" /></h2>
               <p className="detail-desc">{service.description}</p>
             </div>
             <div className="meta-grid">
@@ -262,7 +267,7 @@ export default function ServiceDetail({ service, allServices }: { service: Servi
                   <li key={d.id} className="dep-item">
                     <div>
                       <div className="dep-name"><Link href={`/services/${d.from.id}`}>{d.from.name}</Link></div>
-                      <div className="dep-note">{d.from.team}{d.note ? ` · ${d.note}` : ""}</div>
+                      <div className="dep-note">{d.from.team}{d.note ? ` Â· ${d.note}` : ""}</div>
                     </div>
                     <StatusBadge status={d.from.status} />
                   </li>
@@ -288,7 +293,7 @@ export default function ServiceDetail({ service, allServices }: { service: Servi
               ].map((item, i) => (
                 <li key={i} className="list-item">
                   <div>
-                    <div className="list-title" style={{ color: item.ok ? '#1c1b19' : '#8a3f31' }}>{item.ok ? '✓' : '○'} {item.label}</div>
+                    <div className="list-title" style={{ color: item.ok ? '#1c1b19' : '#8a3f31' }}>{item.ok ? 'âœ“' : 'â—‹'} {item.label}</div>
                     <div className="list-meta">{item.detail}</div>
                   </div>
                 </li>
@@ -300,3 +305,6 @@ export default function ServiceDetail({ service, allServices }: { service: Servi
     </div>
   );
 }
+
+
+

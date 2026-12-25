@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/db";
+﻿import { prisma } from "@/lib/db";
 import CatalogClient from "./catalog-client";
 
 export const dynamic = "force-dynamic";

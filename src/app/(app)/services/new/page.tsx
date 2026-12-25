@@ -1,4 +1,9 @@
-"use client";
+﻿"use client";
+import BlurText from "@/components/reactbits/BlurText";
+import ShinyText from "@/components/reactbits/ShinyText";
+import AnimatedContent from "@/components/reactbits/AnimatedContent";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
+import ClickSpark from "@/components/reactbits/ClickSpark";
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -35,12 +40,12 @@ export default function NewServicePage() {
       <div className="page-head">
         <div>
           <div className="page-kicker">Catalog</div>
-          <h1 className="page-title">Register a service</h1>
-          <p className="page-sub">Add a service or tool so its owner, status, and sunset plan are visible.</p>
+          <h1 className="page-title"><BlurText text="Register a service" delay={70} animateBy="words" direction="top" /></h1>
+          <p className="page-sub"><ShinyText text="Add a service or tool so its owner, status, and sunset plan are visible." speed={4} color="#5f5e5a" shineColor="#d9772b" /></p>
         </div>
       </div>
 
-      <div className="panel">
+      <AnimatedContent distance={30} direction="vertical" duration={0.6}><SpotlightCard className="form-spot" spotlightColor="rgba(242,164,90,0.10)"><div className="panel">
         <div className="panel-head">
           <div>
             <h2 className="panel-title">Service details</h2>
@@ -108,7 +113,8 @@ export default function NewServicePage() {
             </div>
           </form>
         </div>
-      </div>
+      </div></SpotlightCard></AnimatedContent>
     </div>
   );
 }
+

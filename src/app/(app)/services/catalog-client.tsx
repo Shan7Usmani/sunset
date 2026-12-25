@@ -1,4 +1,8 @@
-"use client";
+﻿"use client";
+import BlurText from "@/components/reactbits/BlurText";
+import ShinyText from "@/components/reactbits/ShinyText";
+import CountUp from "@/components/reactbits/CountUp";
+import AnimatedContent from "@/components/reactbits/AnimatedContent";
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -46,8 +50,8 @@ export default function CatalogClient({ initial, teams }: { initial: Service[]; 
       <div className="page-head">
         <div>
           <div className="page-kicker">Catalog</div>
-          <h1 className="page-title">Services</h1>
-          <p className="page-sub">Every service, its owner, and its sunset plan. Filter to find what is at risk.</p>
+          <h1 className="page-title"><BlurText text="Services" delay={80} animateBy="letters" direction="top" /></h1>
+          <p className="page-sub"><ShinyText text="Every service, its owner, and its sunset plan. Filter to find what is at risk." speed={4} color="#5f5e5a" shineColor="#d9772b" /></p>
         </div>
         <Link className="btn btn-primary" href="/services/new">Register service</Link>
       </div>
@@ -73,7 +77,7 @@ export default function CatalogClient({ initial, teams }: { initial: Service[]; 
               {teams.map(t => <option key={t} value={t}>{t}</option>)}
             </select>
           </div>
-          <div className="panel-sub" style={{ margin: 0 }}>{filtered.length} service{filtered.length === 1 ? "" : "s"}</div>
+          <div className="panel-sub" style={{ margin: 0 }}><CountUp to={filtered.length} duration={0.8} /> service{filtered.length === 1 ? "" : "s"}</div>
         </div>
         <div className="table-wrap">
           <table>
@@ -123,3 +127,4 @@ export default function CatalogClient({ initial, teams }: { initial: Service[]; 
     </div>
   );
 }
+
