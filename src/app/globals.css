@@ -199,5 +199,5 @@ tbody tr:hover { background: rgba(255,122,53,.05); }
   .chapter-index { font-size: 110px; }
 }
 
-.page-transition { animation: pageFadeIn .35s ease-out; }
-@keyframes pageFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.page-transition { animation: pageFadeIn .6s cubic-bezier(.22,1,.36,1); }
+@keyframes pageFadeIn { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
