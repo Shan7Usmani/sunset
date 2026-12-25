@@ -5,6 +5,7 @@ import Aurora from "@/components/bits/Aurora";
 import FaultyTerminal from "@/components/bits/FaultyTerminal";
 import DecryptedText from "@/components/bits/DecryptedText";
 import FlipCard from "@/components/bits/FlipCard";
+import LiquidDrag from "@/components/bits/LiquidDrag";
 import ChapterRail from "@/components/bits/ChapterRail";
 import SpotlightCard from "@/components/bits/SpotlightCard";
 import { useServices, fmtDate, daysUntil } from "@/components/story/data";
@@ -196,6 +197,13 @@ export default function StoryPage() {
                 back={<div className="card" style={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", background: "var(--surface-2)" }}><div className="fx-kicker">Detail</div><p style={{ margin: 0, fontSize: 14, color: "var(--ink-muted)" }}>{c.back}</p></div>}
                 width="100%" height={190} tilt={true} glare={true} />
             ))}
+          </div>
+        </section>
+
+        <section className="chapter" id="liquid-drag" style={{ padding: "40px 0" }}>
+          <Kicker text="Act 04b · Liquid" />
+          <div style={{ height: 360, borderRadius: 20, overflow: "hidden", marginTop: 18 }}>
+            <LiquidDrag style={{ height: 360 }} onIndexChange={() => {}} />
           </div>
         </section>
 

@@ -90,7 +90,9 @@ export default function StoryShell({ children }: { children: React.ReactNode }) 
         </div>
       </header>
 
-      {children}
+      <div key={path} className="page-transition">
+        {children}
+      </div>
 
       {open && (
         <div className="command-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setOpen(false); }}>
