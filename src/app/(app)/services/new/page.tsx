@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import BlurText from "@/components/reactbits/BlurText";
 import ShinyText from "@/components/reactbits/ShinyText";
 import AnimatedContent from "@/components/reactbits/AnimatedContent";
@@ -41,7 +41,7 @@ export default function NewServicePage() {
         <div>
           <div className="page-kicker">Catalog</div>
           <h1 className="page-title"><BlurText text="Register a service" delay={70} animateBy="words" direction="top" /></h1>
-          <p className="page-sub"><ShinyText text="Add a service or tool so its owner, status, and sunset plan are visible." speed={4} color="#5f5e5a" shineColor="#d9772b" /></p>
+          <p className="page-sub"><ShinyText text="Add a service or tool so its owner, status, and sunset plan are visible." speed={4} color="#a9a6a0" shineColor="#ff7a35" /></p>
         </div>
       </div>
 
@@ -106,7 +106,7 @@ export default function NewServicePage() {
               <label htmlFor="migrationDoc">Migration doc URL</label>
               <input id="migrationDoc" className="input" style={{ width: "100%" }} value={form.migrationDoc} onChange={e => set("migrationDoc", e.target.value)} placeholder="https://..." />
             </div>
-            {error && <div style={{ color: '#b34b3c', fontSize: 14 }}>{error}</div>}
+            {error && <div style={{ color: '#ff6659', fontSize: 14 }}>{error}</div>}
             <div className="form-actions">
               <button className="btn btn-primary" type="submit" disabled={saving}>{saving ? "Saving..." : "Register service"}</button>
               <Link className="btn btn-secondary" href="/services">Cancel</Link>

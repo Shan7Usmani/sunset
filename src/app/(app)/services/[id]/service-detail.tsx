@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import BlurText from "@/components/reactbits/BlurText";
 import ShinyText from "@/components/reactbits/ShinyText";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
@@ -9,6 +9,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { StatusBadge, TierBadge } from "@/components/badges";
+import { DetailEffectsRow } from "@/components/effect-deck";
 
 type DepEdge = { id: string; note: string | null; to?: any; from?: any };
 type Service = {
@@ -95,7 +96,7 @@ export default function ServiceDetail({ service, allServices }: { service: Servi
         <div>
           <div className="page-kicker"><Link href="/services" style={{ color: 'inherit' }}>Catalog</Link> / Service</div>
           <h1 className="page-title"><BlurText text={service.name} delay={55} animateBy="words" direction="top" /></h1>
-          <p className="page-sub">{service.team}{service.owner ? ` Â· owned by ${service.owner}` : " Â· no owner assigned"}</p>
+          <p className="page-sub">{service.team}{service.owner ? ` · owned by ${service.owner}` : " · no owner assigned"}</p>
         </div>
         <div style={{ display: 'flex', gap: 10 }}>
           <button className="btn btn-secondary" onClick={() => setEditing(v => !v)}>{editing ? "Cancel edit" : "Edit"}</button>
@@ -117,7 +118,7 @@ export default function ServiceDetail({ service, allServices }: { service: Servi
                 <StatusBadge status={service.status} />
                 <TierBadge tier={service.tier} />
                 {days !== null && service.status !== "active" && (
-                  <span style={{ fontSize: 13, color: days < 0 ? '#b34b3c' : days <= 30 ? '#b86a1b' : '#5f5e5a' }}>
+                  <span style={{ fontSize: 13, color: days < 0 ? '#ff6659' : days <= 30 ? '#f5b74d' : '#a9a6a0' }}>
                     {days < 0 ? `${Math.abs(days)} days overdue` : `${days} days until sunset`}
                   </span>
                 )}
@@ -128,7 +129,7 @@ export default function ServiceDetail({ service, allServices }: { service: Servi
             <div className="meta-grid">
               <div className="meta-item">
                 <div className="meta-label">Owner</div>
-                <div className="meta-value" style={{ color: service.owner ? undefined : '#b34b3c' }}>{service.owner || "No owner assigned"}</div>
+                <div className="meta-value" style={{ color: service.owner ? undefined : '#ff6659' }}>{service.owner || "No owner assigned"}</div>
               </div>
               <div className="meta-item">
                 <div className="meta-label">Team</div>
@@ -147,7 +148,7 @@ export default function ServiceDetail({ service, allServices }: { service: Servi
                 <div className="meta-value">
                   {service.migrationDoc
                     ? <a href={service.migrationDoc} target="_blank" rel="noreferrer">{service.migrationDoc}</a>
-                    : <span style={{ color: '#b34b3c' }}>Missing - add a migration doc</span>}
+                    : <span style={{ color: '#ff6659' }}>Missing - add a migration doc</span>}
                 </div>
               </div>
             </div>
@@ -198,7 +199,7 @@ export default function ServiceDetail({ service, allServices }: { service: Servi
                     <div className="field"><label>Replacement</label><input className="input" style={{ width: "100%" }} value={form.replacement} onChange={e => set("replacement", e.target.value)} /></div>
                   </div>
                   <div className="field"><label>Migration doc URL</label><input className="input" style={{ width: "100%" }} value={form.migrationDoc} onChange={e => set("migrationDoc", e.target.value)} /></div>
-                  {error && <div style={{ color: '#b34b3c', fontSize: 14 }}>{error}</div>}
+                  {error && <div style={{ color: '#ff6659', fontSize: 14 }}>{error}</div>}
                   <div className="form-actions">
                     <button className="btn btn-primary" type="submit" disabled={saving}>{saving ? "Saving..." : "Save changes"}</button>
                     <button type="button" className="btn btn-secondary" onClick={() => setEditing(false)}>Cancel</button>
@@ -257,7 +258,7 @@ export default function ServiceDetail({ service, allServices }: { service: Servi
                 <h2 className="panel-title">Depended on by</h2>
                 <div className="panel-sub">Services that will be affected when this one changes.</div>
               </div>
-              <div style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 28, color: dependents > 0 && service.status !== 'active' ? '#b34b3c' : '#1c1b19' }}>{dependents}</div>
+              <div style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 28, color: dependents > 0 && service.status !== 'active' ? '#ff6659' : '#f4f1ea' }}>{dependents}</div>
             </div>
             {service.dependedBy.length === 0 ? (
               <div className="empty">No dependents. Nothing downstream is blocked.</div>
@@ -267,7 +268,7 @@ export default function ServiceDetail({ service, allServices }: { service: Servi
                   <li key={d.id} className="dep-item">
                     <div>
                       <div className="dep-name"><Link href={`/services/${d.from.id}`}>{d.from.name}</Link></div>
-                      <div className="dep-note">{d.from.team}{d.note ? ` Â· ${d.note}` : ""}</div>
+                      <div className="dep-note">{d.from.team}{d.note ? ` · ${d.note}` : ""}</div>
                     </div>
                     <StatusBadge status={d.from.status} />
                   </li>
@@ -293,7 +294,7 @@ export default function ServiceDetail({ service, allServices }: { service: Servi
               ].map((item, i) => (
                 <li key={i} className="list-item">
                   <div>
-                    <div className="list-title" style={{ color: item.ok ? '#1c1b19' : '#8a3f31' }}>{item.ok ? 'âœ“' : 'â—‹'} {item.label}</div>
+                    <div className="list-title" style={{ color: item.ok ? '#f4f1ea' : '#ff8d7c' }}>{item.ok ? 'âœ“' : 'â—‹'} {item.label}</div>
                     <div className="list-meta">{item.detail}</div>
                   </div>
                 </li>
@@ -302,6 +303,7 @@ export default function ServiceDetail({ service, allServices }: { service: Servi
           </div>
         </div>
       </div>
+      <DetailEffectsRow />
     </div>
   );
 }

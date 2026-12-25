@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { prisma, daysUntil } from "@/lib/db";
 import { StatusBadge, TierBadge } from "@/components/badges";
 import BlurText from "@/components/reactbits/BlurText";
@@ -8,6 +8,7 @@ import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import ClickSpark from "@/components/reactbits/ClickSpark";
 import AnimatedContent from "@/components/reactbits/AnimatedContent";
 import SunsetRelay from "@/components/sunset-relay";
+import { OpsEffectsRow } from "@/components/effect-deck";
 
 export const dynamic = "force-dynamic";
 
@@ -45,7 +46,7 @@ export default async function Home() {
           <div>
             <div className="page-kicker">Overview</div>
             <h1 className="page-title"><BlurText text="What is going away" delay={70} animateBy="words" direction="top" /></h1>
-            <p className="page-sub"><ShinyText text="Track service deprecations, owners, and migration impact before a sunset becomes an incident." speed={4} color="#5f5e5a" shineColor="#d9772b" /></p>
+            <p className="page-sub"><ShinyText text="Track service deprecations, owners, and migration impact before a sunset becomes an incident." speed={4} color="#a9a6a0" shineColor="#ff7a35" /></p>
           </div>
           <Link className="btn btn-primary" href="/services/new">Register service</Link>
         </div>
@@ -85,6 +86,8 @@ export default async function Home() {
         </div>
         </AnimatedContent>
 
+        <OpsEffectsRow />
+
         <div className="grid-2">
           <AnimatedContent distance={30} direction="vertical" duration={0.6}>
           <div className="panel">
@@ -106,7 +109,7 @@ export default async function Home() {
                     </div>
                     <div className="list-right">
                       <div style={{ marginBottom: 6 }}><StatusBadge status={s.status} /></div>
-                      <div style={{ color: s.days < 0 ? "#b34b3c" : s.days <= 30 ? "#b86a1b" : undefined }}>
+                      <div style={{ color: s.days < 0 ? "#ff6659" : s.days <= 30 ? "#f5b74d" : undefined }}>
                         {fmtDate(s.sunsetDate)} {s.days < 0 ? `(${Math.abs(s.days)}d overdue)` : `(${s.days}d)`}
                       </div>
                     </div>
@@ -136,7 +139,7 @@ export default async function Home() {
                       <div className="list-meta">{s.team}</div>
                     </div>
                     <div className="list-right">
-                      <div style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 22, color: '#b34b3c', lineHeight: 1 }}>{s.dependents}</div>
+                      <div style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontSize: 22, color: '#ff6659', lineHeight: 1 }}>{s.dependents}</div>
                       <div>dependent{s.dependents === 1 ? "" : "s"}</div>
                     </div>
                   </li>
@@ -172,7 +175,7 @@ export default async function Home() {
                 {recent.map(s => (
                   <tr key={s.id}>
                     <td className="td-name"><Link href={`/services/${s.id}`}>{s.name}</Link></td>
-                    <td className="td-muted">{s.owner || <span style={{ color: '#b34b3c' }}>No owner</span>}</td>
+                    <td className="td-muted">{s.owner || <span style={{ color: '#ff6659' }}>No owner</span>}</td>
                     <td className="td-muted">{s.team}</td>
                     <td><StatusBadge status={s.status} /></td>
                     <td><TierBadge tier={s.tier} /></td>

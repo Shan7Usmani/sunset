@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import ClickSpark from "@/components/reactbits/ClickSpark";
 import ShinyText from "@/components/reactbits/ShinyText";
 
@@ -17,7 +17,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               </svg>
             </Link>
             <div>
-              <div className="brand-name"><Link href="/"><ShinyText text="Sunset" speed={4} color="#1c1b19" shineColor="#f2a45a" /></Link></div>
+              <div className="brand-name"><Link href="/"><ShinyText text="Sunset" speed={4} color="#f4f1ea" shineColor="#f2a45a" /></Link></div>
               <div className="brand-tag">deprecation tracker</div>
             </div>
           </div>

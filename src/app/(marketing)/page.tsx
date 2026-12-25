@@ -1,5 +1,5 @@
-﻿import Link from "next/link";
-import Aurora from "@/components/reactbits/Aurora";
+import Link from "next/link";
+
 import BlurText from "@/components/reactbits/BlurText";
 import ShinyText from "@/components/reactbits/ShinyText";
 import CountUp from "@/components/reactbits/CountUp";
@@ -7,6 +7,7 @@ import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import AnimatedContent from "@/components/reactbits/AnimatedContent";
 import ClickSpark from "@/components/reactbits/ClickSpark";
 import SunsetRelay from "@/components/sunset-relay";
+import { HeroAtmosphere, EffectsBento } from "@/components/effect-deck";
 import StarBorder from "@/components/reactbits/StarBorder";
 
 function MockBadge({ tone, children }: { tone: "good" | "warn" | "bad"; children: React.ReactNode }) {
@@ -28,7 +29,7 @@ export default function LandingPage() {
               <path d="M6 19.5h12" stroke="#6b6a67" strokeWidth="1.2" strokeLinecap="round"/>
             </svg>
           </span>
-          <span className="brand-name" style={{ fontSize: 28 }}><ShinyText text="Sunset" speed={4} color="#1c1b19" shineColor="#f2a45a" /></span>
+          <span className="brand-name" style={{ fontSize: 28 }}><ShinyText text="Sunset" speed={4} color="#f4f1ea" shineColor="#f2a45a" /></span>
         </Link>
         <div className="landing-nav-links">
           <a className="landing-link" href="#how">How it works</a>
@@ -38,12 +39,10 @@ export default function LandingPage() {
       </header>
 
       <section className="hero">
-        <div className="hero-aurora" aria-hidden="true">
-          <Aurora colorStops={["#f2a45a", "#d9772b", "#ffd29a"]} amplitude={1.0} blend={0.75} speed={0.45} height={0.55} glow={1.0} brightness={0.95} mouseInteraction={true} />
-        </div>
+        <HeroAtmosphere />
         <div className="hero-copy">
           <AnimatedContent distance={30} direction="vertical" duration={0.6}>
-            <div className="page-kicker"><ShinyText text="Service lifecycle control" speed={5} color="#d9772b" shineColor="#ffd29a" /></div>
+            <div className="page-kicker"><ShinyText text="Service lifecycle control" speed={5} color="#ff7a35" shineColor="#ffd29a" /></div>
           </AnimatedContent>
           <h1 className="hero-title">
             <BlurText text="Retire systems without the surprise." delay={90} animateBy="words" direction="top" className="hero-blur" />
@@ -76,7 +75,7 @@ export default function LandingPage() {
           <div className="preview-window">
             <div className="preview-top">
               <div className="preview-dots"><span /><span /><span /></div>
-              <div className="preview-title"><ShinyText text="sunset / overview" speed={6} color="#8a8884" shineColor="#f2a45a" /></div>
+              <div className="preview-title"><ShinyText text="sunset / overview" speed={6} color="#78756f" shineColor="#f2a45a" /></div>
             </div>
             <div className="preview-body">
               <div className="preview-stats">
@@ -93,7 +92,7 @@ export default function LandingPage() {
 
       <section className="section" id="capabilities">
         <div className="section-head">
-          <div className="page-kicker"><ShinyText text="Capabilities" speed={5} color="#d9772b" shineColor="#ffd29a" /></div>
+          <div className="page-kicker"><ShinyText text="Capabilities" speed={5} color="#ff7a35" shineColor="#ffd29a" /></div>
           <h2 className="section-title"><BlurText text="Everything you need to retire software safely." delay={60} animateBy="words" direction="top" /></h2>
           <p className="section-sub">A calm system of record for the messy middle between "we should deprecate this" and "it is finally gone."</p>
         </div>
@@ -121,9 +120,18 @@ export default function LandingPage() {
         </div>
       </section>
 
+      <section className="section fx-section" id="effects">
+        <div className="section-head">
+          <div className="page-kicker"><ShinyText text="The control room" speed={5} color="#ff7a35" shineColor="#ffd29a" /></div>
+          <h2 className="section-title"><BlurText text="Every signal, every doc, one surface." delay={60} animateBy="words" direction="top" /></h2>
+          <p className="section-sub">Interactive micro-systems wired into the sunset workflow.</p>
+        </div>
+        <EffectsBento />
+      </section>
+
       <section className="section how" id="how">
         <div className="section-head">
-          <div className="page-kicker"><ShinyText text="How it works" speed={5} color="#d9772b" shineColor="#ffd29a" /></div>
+          <div className="page-kicker"><ShinyText text="How it works" speed={5} color="#ff7a35" shineColor="#ffd29a" /></div>
           <h2 className="section-title"><BlurText text="From should retire this to actually done." delay={60} animateBy="words" direction="top" /></h2>
         </div>
         <div className="steps">
@@ -147,7 +155,7 @@ export default function LandingPage() {
 
       <section className="closing">
         <div>
-          <div className="page-kicker"><ShinyText text="Ready when you are" speed={5} color="#d9772b" shineColor="#ffd29a" /></div>
+          <div className="page-kicker"><ShinyText text="Ready when you are" speed={5} color="#ff7a35" shineColor="#ffd29a" /></div>
           <h2 className="closing-title"><BlurText text="Make deprecations boring." delay={80} animateBy="words" direction="top" /></h2>
           <p className="section-sub" style={{ marginBottom: 0 }}>A calm system of record for the work that prevents outages.</p>
         </div>
@@ -156,7 +164,7 @@ export default function LandingPage() {
 
       <footer className="landing-footer">
         <div className="landing-footer-left">
-          <span className="brand-name" style={{ fontSize: 22 }}><ShinyText text="Sunset" speed={4} color="#1c1b19" shineColor="#f2a45a" /></span>
+          <span className="brand-name" style={{ fontSize: 22 }}><ShinyText text="Sunset" speed={4} color="#f4f1ea" shineColor="#f2a45a" /></span>
           <span className="landing-footer-note">Deprecation &amp; migration tracking for platform teams.</span>
         </div>
         <div className="landing-footer-note">Built with Next.js</div>
