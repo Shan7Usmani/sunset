@@ -6,6 +6,7 @@ import CountUp from "@/components/reactbits/CountUp";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import AnimatedContent from "@/components/reactbits/AnimatedContent";
 import ClickSpark from "@/components/reactbits/ClickSpark";
+import SunsetRelay from "@/components/sunset-relay";
 import StarBorder from "@/components/reactbits/StarBorder";
 
 function MockBadge({ tone, children }: { tone: "good" | "warn" | "bad"; children: React.ReactNode }) {
@@ -83,33 +84,7 @@ export default function LandingPage() {
                 <SpotlightCard className="pstat-spot" spotlightColor="rgba(184,106,27,0.18)"><div className="pstat"><div className="pstat-label">Deprecated</div><div className="pstat-value warn"><CountUp to={7} duration={1.6} /></div></div></SpotlightCard>
                 <SpotlightCard className="pstat-spot" spotlightColor="rgba(179,75,60,0.18)"><div className="pstat"><div className="pstat-label">Sunset</div><div className="pstat-value danger"><CountUp to={3} duration={1.6} /></div></div></SpotlightCard>
               </div>
-              <div className="preview-card">
-                <div className="preview-card-head">
-                  <span>Upcoming sunsets</span>
-                  <span className="preview-muted">next 90 days</span>
-                </div>
-                <div className="prow">
-                  <div>
-                    <div className="prow-name">Legacy LDAP Bridge</div>
-                    <div className="prow-meta">Platform Security · 2 dependents</div>
-                  </div>
-                  <div className="prow-right"><MockBadge tone="warn">Deprecated</MockBadge><div className="prow-date">Sep 30</div></div>
-                </div>
-                <div className="prow">
-                  <div>
-                    <div className="prow-name">ReportRunner</div>
-                    <div className="prow-meta">Business Ops · no owner</div>
-                  </div>
-                  <div className="prow-right"><MockBadge tone="warn">Deprecated</MockBadge><div className="prow-date">Dec 1</div></div>
-                </div>
-                <div className="prow">
-                  <div>
-                    <div className="prow-name">Old Metrics Daemon</div>
-                    <div className="prow-meta">SRE · migrated to Prometheus</div>
-                  </div>
-                  <div className="prow-right"><MockBadge tone="bad">Sunset</MockBadge><div className="prow-date">Jun 1</div></div>
-                </div>
-              </div>
+              <SunsetRelay compact />
             </div>
           </div>
         </div>
@@ -190,3 +165,6 @@ export default function LandingPage() {
     </ClickSpark>
   );
 }
+
+
+

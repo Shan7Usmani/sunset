@@ -386,3 +386,16 @@ tr:hover td { background: #faf9f6; }
 .hero-actions .star-border, .closing .star-border { box-shadow: none; }
 .preview-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .pstat-spot .pstat { margin: 0; }
+
+/* === AgentRelay / SunsetRelay === */
+.sunset-relay { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.sunset-relay--compact { gap: 12px; }
+.sunset-relay .agent-relay { --ar-card: #ffffff; --ar-fg: #1c1b19; --ar-mute: #8a8884; --ar-shadow: 0 1px 2px rgba(28,27,25,.04), 0 4px 12px rgba(28,27,25,.04); }
+.sunset-relay--compact .agent-relay { --ar-card: #fbfaf7; }
+.sunset-relay__results { width: 100%; border-top: 1px solid var(--line); padding-top: 12px; }
+.sunset-relay__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.sunset-relay__title { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+.sunset-relay__count { font-family: 'Instrument Serif', Georgia, serif; font-size: 20px; color: var(--accent); line-height: 1; }
+.sunset-relay__list { list-style: none; margin: 0; padding: 0; }
+.sunset-relay__empty { color: var(--ink-faint); font-size: 13px; padding: 8px 0; }
+.relay-panel .panel-body { padding: 22px; }

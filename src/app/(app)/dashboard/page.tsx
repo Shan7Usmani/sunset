@@ -7,6 +7,7 @@ import CountUp from "@/components/reactbits/CountUp";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import ClickSpark from "@/components/reactbits/ClickSpark";
 import AnimatedContent from "@/components/reactbits/AnimatedContent";
+import SunsetRelay from "@/components/sunset-relay";
 
 export const dynamic = "force-dynamic";
 
@@ -71,6 +72,18 @@ export default async function Home() {
             <div className="stat-meta">no owner assigned</div>
           </div></SpotlightCard>
         </div>
+
+        <AnimatedContent distance={30} direction="vertical" duration={0.6}>
+        <div className="panel relay-panel">
+          <div className="panel-head">
+            <div>
+              <h2 className="panel-title">Lifecycle relay</h2>
+              <div className="panel-sub">Route between lifecycle states and see live services.</div>
+            </div>
+          </div>
+          <div className="panel-body"><SunsetRelay /></div>
+        </div>
+        </AnimatedContent>
 
         <div className="grid-2">
           <AnimatedContent distance={30} direction="vertical" duration={0.6}>
@@ -175,3 +188,4 @@ export default async function Home() {
     </ClickSpark>
   );
 }
+
