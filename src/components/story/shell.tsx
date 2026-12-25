@@ -90,16 +90,6 @@ export default function StoryShell({ children }: { children: React.ReactNode }) 
         </div>
       </header>
 
-      {path === "/" && (
-        <aside className="chapter-rail" aria-label="Chapter progress">
-          {STORY_CHAPTERS.map(c => (
-            <button key={c.id} data-active={activeChapter === c.id} onClick={() => document.getElementById(c.id)?.scrollIntoView({ behavior: "smooth" })}>
-              <span>{c.label}</span><i />
-            </button>
-          ))}
-        </aside>
-      )}
-
       {children}
 
       {open && (
