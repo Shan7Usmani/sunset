@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useRef } from 'react';
 import './Aurora.css';
@@ -218,7 +218,6 @@ const link = gl => {
 };
 
 const Aurora = ({
-  // @ts-ignore
   colorStops = ['#5227FF', '#7cff67', '#5227FF'],
   amplitude = 1,
   blend = 0.5,
@@ -480,9 +479,3 @@ const Aurora = ({
 };
 
 export default Aurora;
-
-
-
-
-
-
