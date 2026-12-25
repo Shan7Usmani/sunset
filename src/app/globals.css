@@ -350,3 +350,23 @@ tr:hover td { background: #faf9f6; }
   .step:last-child { border-bottom: none; }
   .section-title, .closing-title { font-size: 34px; }
 }
+
+/* React Bits Aurora */
+.aurora-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.aurora-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-aurora{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.9;}
+.hero{position:relative;overflow:hidden;}
+.hero-copy,.hero-panel{position:relative;z-index:1;}

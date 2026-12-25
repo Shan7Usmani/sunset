@@ -1,4 +1,5 @@
 ﻿import Link from "next/link";
+import Aurora from "@/components/reactbits/Aurora";
 
 function MockBadge({ tone, children }: { tone: "good" | "warn" | "bad"; children: React.ReactNode }) {
   const cls = tone === "good" ? "badge badge-active" : tone === "warn" ? "badge badge-deprecated" : "badge badge-sunset";
@@ -27,6 +28,18 @@ export default function LandingPage() {
       </header>
 
       <section className="hero">
+        <div className="hero-aurora" aria-hidden="true">
+          <Aurora
+            colorStops={["#f2a45a", "#d9772b", "#ffd29a"]}
+            amplitude={0.9}
+            blend={0.7}
+            speed={0.45}
+            height={0.55}
+            glow={0.9}
+            brightness={0.9}
+            mouseInteraction={true}
+          />
+        </div>
         <div className="hero-copy">
           <div className="page-kicker">Service lifecycle control</div>
           <h1 className="hero-title">Retire systems <span className="hero-italic">without the surprise.</span></h1>
